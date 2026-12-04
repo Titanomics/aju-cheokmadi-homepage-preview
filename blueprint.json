@@ -2,7 +2,7 @@
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
   "meta": {
     "title": "아주척마디의원 홈페이지 미리보기",
-    "description": "원고 초안 · 로고 청록 #288491 적용 · 방문자 화면만 제공",
+    "description": "원고 초안 · main cfe1ecb · 로고 청록 #288491 적용 · 방문자 화면만 제공",
     "author": "Titanomics"
   },
   "landingPage": "/",

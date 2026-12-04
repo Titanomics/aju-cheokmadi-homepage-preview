@@ -3,7 +3,7 @@
 - [홈페이지 바로 보기](https://titanomics.github.io/aju-cheokmadi-homepage-preview/)
 - [WordPress Playground로 보기](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/main/blueprint.json)
 
-기준: 원본 main adab37559978ef0f601296a1b08dfb0512aae45c에서 로고 청록을 조정한 미리보기입니다. 원고 초안이며 원장 검토·운영 게시 승인을 뜻하지 않습니다.
+기준: 원본 main cfe1ecbc8713bd29d4a88c2809677c5e090bbbc8. 원고 초안이며 원장 검토·운영 게시 승인을 뜻하지 않습니다.
 삼성아이웰 미리보기와 같은 구조로, GitHub Pages는 빠르게 보는 정적 사본이고 Playground는 보는 사람 브라우저에서만 실행하는 임시 WordPress입니다.
 
 2026-12-04 병원 로고 원본의 청록 #288491을 장식·심벌에 적용했습니다. 일반 글자만 대비를 확보한 #257A86(흰 배경 4.99:1, 연한 청록 배경 4.52:1)을 사용하고, 연한 배경은 #EEF5F6입니다.
