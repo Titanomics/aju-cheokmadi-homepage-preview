@@ -16,7 +16,7 @@
       "step": "importWordPressFiles",
       "wordPressFilesZip": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/main/content.zip"
+        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/0bff02a367d46d5e596fd99d06a85746f46a640c/content.zip"
       }
     },
     {
@@ -63,7 +63,7 @@
       "step": "installTheme",
       "themeData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/main/aju-theme.zip"
+        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/0bff02a367d46d5e596fd99d06a85746f46a640c/aju-theme.zip"
       },
       "options": {
         "activate": true
@@ -73,7 +73,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/main/aju-core.zip"
+        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/0bff02a367d46d5e596fd99d06a85746f46a640c/aju-core.zip"
       },
       "options": {
         "activate": true
