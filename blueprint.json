@@ -1,0 +1,104 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "아주척마디의원 홈페이지 미리보기",
+    "description": "원고 초안 · main adab375 기준 · 방문자 화면만 제공",
+    "author": "Titanomics"
+  },
+  "landingPage": "/",
+  "login": false,
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "importWordPressFiles",
+      "wordPressFilesZip": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/main/content.zip"
+      }
+    },
+    {
+      "step": "defineWpConfigConsts",
+      "method": "rewrite-wp-config",
+      "consts": {
+        "DISABLE_WP_CRON": true,
+        "WP_ENVIRONMENT_TYPE": "staging",
+        "AUTOMATIC_UPDATER_DISABLED": true
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "wordpress.org/themes",
+        "slug": "twentytwentyfive"
+      },
+      "ifAlreadyInstalled": "skip",
+      "options": {
+        "activate": false
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "seo-by-rank-math.1.0.283.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "revisionary.4.3.6.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/main/aju-theme.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/main/aju-core.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "아주척마디의원",
+        "timezone_string": "Asia/Seoul",
+        "blog_public": "0",
+        "revisionary_activation_done": "1",
+        "rank_math_registration_skip": "1",
+        "rvy_revision_edit_disable_rank_math": "0",
+        "permalink_structure": "/%category%/%postname%/"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/aju-preview-visitor.php",
+      "data": "<?php\n/** Public preview only: no account access, noindex, no scheduled writes. */\nadd_filter('wp_robots',static function($robots){$robots['noindex']=true;$robots['nofollow']=true;return $robots;},PHP_INT_MAX);\nadd_filter('rank_math/frontend/robots',static function($robots){$robots['index']='noindex';$robots['follow']='nofollow';return $robots;},PHP_INT_MAX);\nadd_filter('wp_headers',static function($headers){$headers['X-Robots-Tag']='noindex, nofollow';return $headers;});\nadd_filter('pre_option_blog_public',static fn()=>0);\nadd_filter('pre_option_aju_column_publish',static fn()=>'0');\nadd_action('init',static function(){if((defined('WP_CLI')&&WP_CLI)||PHP_SAPI==='cli')return;$p=$_SERVER['REQUEST_URI']??'';if(str_contains($p,'wp-admin')||str_contains($p,'wp-login.php')){status_header(403);exit('Visitor preview only.');}},0);\n"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\nglobal $wpdb;\n$old='http://127.0.0.1:9413';\n$new=untrailingslashit(home_url());\n$map=array($old=>$new, str_replace('/', '\\/', $old)=>str_replace('/', '\\/', $new));\n$walk=function($v) use (&$walk,$map) { if(is_string($v)) return strtr($v,$map); if(is_array($v)){foreach($v as $k=>$x)$v[$k]=$walk($x);} elseif($v instanceof stdClass){foreach(get_object_vars($v) as $k=>$x)$v->$k=$walk($x);} return $v; };\nforeach(array(array($wpdb->posts,'ID',array('post_content','post_excerpt','guid')),array($wpdb->postmeta,'meta_id',array('meta_value')),array($wpdb->options,'option_id',array('option_value')),array($wpdb->termmeta,'meta_id',array('meta_value'))) as list($table,$pk,$cols)) {\n foreach($cols as $col){$rows=$wpdb->get_results(\"SELECT $pk AS id, $col AS v FROM $table WHERE $col LIKE '%127.0.0.1:9413%'\");foreach($rows as $r){$v=is_serialized($r->v)?serialize($walk(unserialize($r->v,array('allowed_classes'=>array('stdClass'))))):$walk($r->v);$wpdb->update($table,array($col=>$v),array($pk=>$r->id));}}\n}\nforeach(get_users() as $user){wp_set_password(wp_generate_password(64,true,true),$user->ID);delete_user_meta($user->ID,'session_tokens');delete_user_meta($user->ID,'_application_passwords');}\nwp_set_current_user(0);\nwp_clear_auth_cookie();\ndelete_option('cron');\nupdate_option('blog_public','0');\nupdate_option('aju_column_publish','0');\nforeach(get_terms(array('taxonomy'=>'category','hide_empty'=>false)) as $term){wp_update_term_count_now(array($term->term_taxonomy_id),'category');}\nwp_cache_flush();\nflush_rewrite_rules();\necho 'Public visitor preview ready';\n"
+    }
+  ]
+}
