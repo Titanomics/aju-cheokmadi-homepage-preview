@@ -63,7 +63,7 @@
       "step": "installTheme",
       "themeData": {
         "resource": "url",
-        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/0bff02a367d46d5e596fd99d06a85746f46a640c/aju-theme.zip"
+        "url": "https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/eab90ec2e42560dd5c02fa1647dc605060f199d7/aju-theme.zip"
       },
       "options": {
         "activate": true
