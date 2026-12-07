@@ -3,7 +3,7 @@
 - [홈페이지 바로 보기](https://titanomics.github.io/aju-cheokmadi-homepage-preview/)
 - [WordPress Playground로 보기](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Titanomics/aju-cheokmadi-homepage-preview/main/blueprint.json)
 
-기준: 원본 main cfe1ecbc8713bd29d4a88c2809677c5e090bbbc8에서 퀵바 줄바꿈을 조정한 미리보기입니다. 원고 초안이며 원장 검토·운영 게시 승인을 뜻하지 않습니다.
+기준: 원본 main 3cbfb0a744bcd0a3cae09d6b20946f3e617cae5b. 원고 초안이며 원장 검토·운영 게시 승인을 뜻하지 않습니다.
 삼성아이웰 미리보기와 같은 구조로, GitHub Pages는 빠르게 보는 정적 사본이고 Playground는 보는 사람 브라우저에서만 실행하는 임시 WordPress입니다.
 
 2026-12-04 병원 로고 원본의 청록 #288491을 장식·심벌에 적용했습니다. 일반 글자만 대비를 확보한 #257A86(흰 배경 4.99:1, 연한 청록 배경 4.52:1)을 사용하고, 연한 배경은 #EEF5F6입니다.
@@ -14,4 +14,4 @@
 
 모든 HTML에 noindex를 적용하고 Playground의 blog_public=0을 강제합니다. 운영 서버·API 키를 사용하지 않았습니다. 정적 사본의 진료시간 상태는 2026-12-07 KST 수집 시점입니다. 날짜별 동작은 Playground에서 확인합니다. 정적 사본은 로그인·검색·글쓰기·양식 제출을 제공하지 않습니다.
 
-GitHub Pages에서 PC·모바일 홈, 목디스크, 의료진, 비급여 화면을 브라우저로 확인합니다. 검증 캡처는 원본 작업 공간의 reports/public-preview/에 보관하며 이 공개 저장소에는 넣지 않습니다.
+GitHub Pages에서 PC·모바일 홈, 목디스크, 의료진, 비급여 화면을 브라우저로 확인합니다. 기존 검증 캡처는 원본 작업 공간의 reports/public-preview/, 2026-12-07 퀵바 검증 캡처는 reports/quickbar-20261207/에 보관하며 이 공개 저장소에는 넣지 않습니다.
